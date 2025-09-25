@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مجموعة ألعاب عربية - نسخة محسنة</title>
+  <style>
+    /* Reset وتنسيق عام */
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #0f1724;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg,#07203a,#11324a);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #d1fae5;
+      user-select: none;
+      box-shadow: 0 2px 10px #0009;
+    }
+    .brand { font-size: 1.25rem; color: #4ade80; display:flex; align-items:center; gap:8px; }
+    .points-badge {
+      background: #111827;
+      border: 2px solid #4ade80;
+      padding: 8px 12px;
+      border-radius: 12px;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      background: #0b1220;
+      padding: 10px 12px;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 1px solid #102233;
+    }
+    nav button {
+      background: #0f1724;
+      border: 1px solid #233241;
+      color: #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.12s;
+      min-width: 110px;
+      user-select: none;
+      display: flex;
+      gap:8px;
+      align-items: center;
+      justify-content: center;
+    }
+    nav button:active { transform: translateY(1px); }
+    nav button.active,
+    nav button:hover {
+      background: #4ade80;
+      color: #02111a;
+      font-weight: 800;
+      border-color: #4ade80;
+      box-shadow: 0 6px 16px #4ade8066;
+    }
+    main {
+      flex: 1;
+      padding: 18px;
+      max-width: 1100px;
+      margin: 18px auto;
+      width: 100%;
+      background: linear-gradient(180deg,#071227,#0f1f2c);
+      border-radius: 12px;
+      box-shadow: 0 6px 22px #000b;
+      min-height: 520px;
+    }
+    section.game {
+      display: none;
+      animation: fadeIn 0.32s ease-in-out forwards;
+    }
+    section.game.active {
+      display: block;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #4ade80;
+      font-weight: 800;
+      border-bottom: 2px solid #16313f;
+      padding-bottom: 8px;
+      user-select: none;
+    }
+    button {
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    button:disabled {
+      background-color: #555 !important;
+      cursor: not-allowed;
+    }
+    .quiz-option, .memory-card, .speed-button, .rps-btn, .shape-options button {
+      background: #0e1620;
+      color: #cbd5e1;
+      margin: 6px 6px 6px 0;
+      min-width: 90px;
+      user-select: none;
+      font-weight: 700;
+      border: 1px solid #223343;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    .quiz-option.correct {
+      background-color: #16a34a !important;
+      color: white;
+    }
+    .quiz-option.incorrect {
+      background-color: #ef4444 !important;
+      color: white;
+    }
+    .memory-card {
+      width: 60px;
+      height: 60px;
+      font-size: 30px;
+      text-align: center;
+      line-height: 60px;
+      border: 2px solid #4ade80;
+      user-select: none;
+    }
+    .memory-card:hover:not(:disabled) {
+      background: #4ade80;
+      color: #02111a;
+      font-weight: 900;
+    }
+    .speed-button {
+      background-color: #2563eb;
+      color: white;
+      width: 170px;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+    .reset-btn {
+      background-color: #ef4444;
+      color: white;
+      margin-top: 12px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 800;
+    }
+    .result-text {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      user-select: none;
+      color: #d1fae5;
+    }
+    input[type=number], input[type=text] {
+      padding: 10px 12px;
+      font-size: 1.05rem;
+      border-radius: 8px;
+      border: 2px solid #16313f;
+      background-color: #071727;
+      color: #d1fae5;
+      width: 140px;
+      text-align: center;
+      user-select: text;
+      margin-left: 10px;
+    }
+    #maze-canvas {
+      background-color: #071827;
+      border: 2px solid #16313f;
+      border-radius: 12px;
+      display: block;
+      margin: 10px auto;
+      user-select: none;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    /* شكل زر اللعب النشط */
+    nav button.active {
+      box-shadow: 0 6px 20px #4ade80aa;
+    }
+    .small-muted { color:#94a3b8; font-size:0.95rem; user-select:none; }
+    .game-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:#071827; padding:14px; border-radius:10px; border:1px solid #102233; }
+    footer { text-align:center; padding:10px; color:#94a3b8; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🎮 مجموعة ألعاب عربية - نسخة محسنة</div>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div class="points-badge" id="points-badge">النقاط: 0 ⭐</div>
+  </div>
+</header>
+
+<nav id="nav-games"></nav>
+
+<main>
+  <!-- existing and new game sections (many) -->
+  <!-- 1. لعبة الأسئلة -->
+  <section id="game-quiz" class="game card">
+    <h2>❓ لعبة الأسئلة</h2>
+    <p id="quiz-question" style="font-size: 1.2rem; font-weight: 700; color:#e6f7ee;"></p>
+    <div id="quiz-options"></div>
+    <div style="margin-top:10px;">
+      <button id="quiz-next" class="speed-button" disabled>السؤال التالي</button>
+      <button id="quiz-reset" class="reset-btn" style="margin-left:8px;">إعادة الأسئلة</button>
+    </div>
+    <p id="quiz-result" class="result-text"></p>
+  </section>
+
+  <!-- 2. تخمين الرقم -->
+  <section id="game-guess" class="game card">
+    <h2>🔢 تخمين الرقم</h2>
+    <p class="small-muted">خمن رقمًا بين 1 و 50:</p>
+    <div style="margin-top:10px;">
+      <input id="guess-input" type="number" min="1" max="50" />
+      <button id="guess-check" class="speed-button">تحقق</button>
+      <button id="guess-reset" class="reset-btn">إعادة توليد</button>
+    </div>
+    <p id="guess-message" class="result-text"></p>
+  </section>
+
+  <!-- 3. ذاكرة بطاقات -->
+  <section id="game-memory" class="game card">
+    <h2>🧠 ذاكرة بطاقات</h2>
+    <div id="memory-game" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;"></div>
+    <div style="margin-top:10px;">
+      <button id="memory-reset" class="reset-btn">إعادة تعيين</button>
+    </div>
+    <p id="memory-message" class="result-text"></p>
+  </section>
+
+  <!-- 4. سرعة الضغط -->
+  <section id="game-speed" class="game card">
+    <h2>⚡ سرعة الضغط</h2>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <button id="speed-button" class="speed-button">اضغط بسرعة!</button>
+      <button id="speed-reset" class="reset-btn">إعادة تعيين النقاط</button>
+    </div>
+    <p id="speed-score" class="result-text">النقاط: 0</p>
+    <p class="small-muted">اضغط كثير لكن النقطة العامة تُعطى مرة عند فتح اللعبة لأول مرة.</p>
+  </section>
+
+  <!-- 5. مافيا -->
+  <section id="game-mafia" class="game card">
+    <h2>🕵️‍♂️ مافيا</h2>
+    <p id="mafia-info" class="result-text" style="margin-bottom: 12px;">اضغط زر توزيع الأدوار للاعب التالي</p>
+    <div style="display:flex; gap:12px;">
+      <button id="mafia-deal" class="speed-button">توزيع الدور</button>
+      <button id="mafia-reset" class="reset-btn">إعادة تعيين اللعبة</button>
+    </div>
+    <div id="mafia-card" style="font-size: 2.2rem; margin-top: 18px; min-height: 50px; font-weight: 700; color: #4ade80; user-select: none;">?</div>
+  </section>
+
+  <!-- 6. عد تنازلي -->
+  <section id="game-timer" class="game card">
+    <h2>⏳ عد تنازلي</h2>
+    <p style="font-size:2rem; font-weight:700; user-select:none;" id="timer-display">30</p>
+    <div style="display:flex; gap:12px;">
+      <button id="timer-start" class="speed-button">ابدأ العد</button>
+      <button id="timer-reset" class="reset-btn">إعادة تعيين</button>
+    </div>
+  </section>
+
+  <!-- 7. حجر ورقة مقص -->
+  <section id="game-rps" class="game card">
+    <h2>✊✋✌️ حجر ورقة مقص</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button data-choice="حجر" class="rps-btn">✊ حجر</button>
+      <button data-choice="ورقة" class="rps-btn">✋ ورقة</button>
+      <button data-choice="مقص" class="rps-btn">✌️ مقص</button>
+    </div>
+    <p id="rps-result" class="result-text"></p>
+  </section>
+
+  <!-- 8. متاهة -->
+  <section id="game-maze" class="game card">
+    <h2>🧭 متاهة</h2>
+    <canvas id="maze-canvas" width="320" height="320" tabindex="0"></canvas>
+    <p id="maze-message" class="result-text"></p>
+    <p class="small-muted">استخدم مفاتيح الأسهم لتحريك اللاعب (المربع الأزرق)</p>
+  </section>
+
+  <!-- 9. حروف متسلسلة -->
+  <section id="game-wordchain" class="game card">
+    <h2>🔗 حروف متسلسلة</h2>
+    <p id="wordchain-last" style="font-weight: 700;">الكلمة الأخيرة: "مرحبا"</p>
+    <div style="margin-top:8px;">
+      <input id="wordchain-input" type="text" placeholder="أدخل كلمة" />
+      <button id="wordchain-submit" class="speed-button">إرسال</button>
+    </div>
+    <p id="wordchain-result" class="result-text"></p>
+  </section>
+
+  <!-- 10. صراع ألوان -->
+  <section id="game-colorconflict" class="game card">
+    <h2>🎨 صراع الألوان</h2>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="color-red" class="speed-button" style="background:#ef4444; color:white;">أحمر</button>
+      <button id="color-blue" class="speed-button" style="background:#3b82f6; color:white;">أزرق</button>
+      <button id="color-reset" class="reset-btn">إعادة</button>
+    </div>
+    <p id="color-result" class="result-text" style="margin-top:10px;"></p>
+  </section>
+
+  <!-- 11. مطابقة أشكال -->
+  <section id="game-shapes" class="game card">
+    <h2>🔷 مطابقة أشكال</h2>
+    <p style="font-size: 2.2rem; margin-bottom: 12px;" id="shape-prompt">⬜</p>
+    <div id="shape-options" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+    <p id="shape-result" class="result-text"></p>
+  </section>
+
+  <!-- إضافية: 12. لعبة Clicker (جمع نقاط داخل اللعبة) -->
+  <section id="game-clicker" class="game card">
+    <h2>🟡 Clicker - اجمع نقاط داخل اللعبة</h2>
+    <p class="small-muted">اضغط على الدائرة للحصول على نقاط داخل اللعبة (لا تؤثر على نقاط الهيدر أكثر من مرة عند الفتح).</p>
+    <div style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+      <button id="clicker-btn" class="speed-button">اضغط هنا</button>
+      <div id="clicker-score" class="result-text">نقاط داخل اللعبة: 0</div>
+    </div>
+  </section>
+
+  <!-- 13. لعبة صح/خطأ -->
+  <section id="game-truefalse" class="game card">
+    <h2>✅❌ صح أو خطأ</h2>
+    <p id="tf-question" style="font-weight:700;"></p>
+    <div style="margin-top:8px;">
+      <button id="tf-true" class="quiz-option">✅ صح</button>
+      <button id="tf-false" class="quiz-option">❌ خطأ</button>
+    </div>
+    <p id="tf-result" class="result-text"></p>
+  </section>
+
+  <!-- 14. XO (إكس-أو) -->
+  <section id="game-tictactoe" class="game card">
+    <h2>✖️⭕ XO</h2>
+    <div id="ttt-board" style="display:grid; grid-template-columns:repeat(3,80px); gap:8px; margin-top:10px;"></div>
+    <div style="margin-top:10px;">
+      <button id="ttt-reset" class="reset-btn">إعادة اللعبة</button>
+    </div>
+    <p id="ttt-result" class="result-text"></p>
+  </section>
+
+  <!-- 15. اختبار سرعة الكتابة -->
+  <section id="game-typing" class="game card">
+    <h2>⌨️ اختبار سرعة الكتابة</h2>
+    <p id="typing-prompt" class="small-muted">اكتب الجملة التالية بسرعة:</p>
+    <p id="typing-sentence" style="font-weight:700;"></p>
+    <input id="typing-input" type="text" style="width:60%; margin-top:8px;" placeholder="ابدأ بالكتابة هنا..." />
+    <div style="margin-top:8px;">
+      <button id="typing-check" class="speed-button">تحقق</button>
+      <button id="typing-new" class="reset-btn">جملة جديدة</button>
+    </div>
+    <p id="typing-result" class="result-text"></p>
+  </section>
+
+  <!-- 16. اختبار رد الفعل (Reaction Test) -->
+  <section id="game-reaction" class="game card">
+    <h2>⏱️ اختبار رد الفعل</h2>
+    <p class="small-muted">اضغط الزر بمجرد ما يتحول لونه.</p>
+    <div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
+      <button id="reaction-start" class="speed-button">ابدأ</button>
+      <button id="reaction-btn" class="speed-button" disabled>انتظر...</button>
+      <div id="reaction-time" class="result-text"></div>
+    </div>
+  </section>
+
+  <!-- 17. لعبة سيمون (Simon Says الألوان) -->
+  <section id="game-simon" class="game card">
+    <h2>🔵🟢🟡 Simon - تذكر التتابع</h2>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button data-color="red" class="quiz-option" style="background:#ef4444;">أحمر</button>
+      <button data-color="green" class="quiz-option" style="background:#16a34a;">أخضر</button>
+      <button data-color="blue" class="quiz-option" style="background:#3b82f6;">أزرق</button>
+      <button data-color="yellow" class="quiz-option" style="background:#f59e0b;">أصفر</button>
+    </div>
+    <div style="margin-top:10px;">
+      <button id="simon-start" class="speed-button">ابدأ اللعبة</button>
+      <button id="simon-reset" class="reset-btn">إعادة</button>
+    </div>
+    <p id="simon-result" class="result-text"></p>
+  </section>
+
+  <footer>تصميم وتطوير بسيط — تواصل إذا تبي تعديلات أو نقاط تمنح بعد إنهاء اللعبة بدل الفتح.</footer>
+</main>
+
+<script>
+  /***********************
+   * نظام النقاط العام
+   ***********************/
+  const pointsBadge = document.getElementById('points-badge');
+  // نستخدم sessionStorage علشان كل فتح تبويب جديد يبدأ من جديد، لو تبغى حفظ دائم استخدم localStorage
+  const STORAGE_KEY = 'game_points_v1';
+  const PLAYED_KEY = 'games_played_v1'; // تتبع الألعاب التي تم فتحها في هذه الجلسة
+  function getPoints() {
+    return Number(sessionStorage.getItem(STORAGE_KEY) || 0);
+  }
+  function setPoints(v) {
+    sessionStorage.setItem(STORAGE_KEY, String(v));
+    pointsBadge.textContent = `النقاط: ${v} ⭐`;
+  }
+  function markGamePlayed(id) {
+    const played = JSON.parse(sessionStorage.getItem(PLAYED_KEY) || '[]');
+    if (!played.includes(id)) {
+      played.push(id);
+      sessionStorage.setItem(PLAYED_KEY, JSON.stringify(played));
+    }
+  }
+  function hasPlayed(id) {
+    const played = JSON.parse(sessionStorage.getItem(PLAYED_KEY) || '[]');
+    return played.includes(id);
+  }
+  function awardPointForGameOpen(id) {
+    if (!hasPlayed(id)) {
+      const newP = getPoints() + 1;
+      setPoints(newP);
+      markGamePlayed(id);
+      // لمسة صغيرة: تأثير بصري على الشعار
+      pointsBadge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 350 });
+    }
+  }
+  // العرض الابتدائي
+  setPoints(getPoints());
+
+  /***********************
+   * تعريف الألعاب والـ Nav مع إيموجي
+   ***********************/
+  const games = [
+    { id: "game-quiz", name: "❓ الأسئلة" },
+    { id: "game-guess", name: "🔢 تخمين الرقم" },
+    { id: "game-memory", name: "🧠 ذاكرة بطاقات" },
+    { id: "game-speed", name: "⚡ سرعة الضغط" },
+    { id: "game-mafia", name: "🕵️‍♂️ مافيا" },
+    { id: "game-timer", name: "⏳ عد تنازلي" },
+    { id: "game-rps", name: "✊✋✌️ حجر ورقة مقص" },
+    { id: "game-maze", name: "🧭 متاهة" },
+    { id: "game-wordchain", name: "🔗 حروف متسلسلة" },
+    { id: "game-colorconflict", name: "🎨 صراع ألوان" },
+    { id: "game-shapes", name: "🔷 مطابقة أشكال" },
+    { id: "game-clicker", name: "🟡 Clicker" },
+    { id: "game-truefalse", name: "✅❌ صح/خطأ" },
+    { id: "game-tictactoe", name: "✖️⭕ XO" },
+    { id: "game-typing", name: "⌨️ سرعة كتابة" },
+    { id: "game-reaction", name: "⏱️ رد الفعل" },
+    { id: "game-simon", name: "🔵 Simon" },
+  ];
+
+  const navGames = document.getElementById("nav-games");
+  let currentGameId = games[0].id;
+
+  games.forEach(g => {
+    const btn = document.createElement("button");
+    btn.innerHTML = g.name;
+    btn.id = "nav-" + g.id;
+    btn.onclick = () => showGame(g.id);
+    navGames.appendChild(btn);
+  });
+
+  function showGame(id) {
+    currentGameId = id;
+    games.forEach(g => {
+      const section = document.getElementById(g.id);
+      const navBtn = document.getElementById("nav-" + g.id);
+      if (section) section.classList.remove("active");
+      if (navBtn) navBtn.classList.remove("active");
+    });
+    const activeSection = document.getElementById(id);
+    const activeNav = document.getElementById("nav-" + id);
+    if (activeSection) activeSection.classList.add("active");
+    if (activeNav) activeNav.classList.add("active");
+
+    // نمنح نقطة عند فتح اللعبة لأول مرة في هذه الجلسة
+    awardPointForGameOpen(id);
+
+    // لو اللعبة تحتوي كانفاس أو تحتاج تركيز - نعطيه التركيز
+    if (id === 'game-maze') {
+      setTimeout(() => {
+        const c = document.getElementById('maze-canvas');
+        if (c) c.focus();
+      }, 120);
+    }
+  }
+  showGame(currentGameId);
+
+  /***********************
+   * 1. لعبة الأسئلة - موسع
+   ***********************/
+  const quizData = [
+    { q: "ما هي عاصمة مصر؟", options: ["القاهرة","الإسكندرية","أسوان","الأقصر"], answer: "القاهرة" },
+    { q: "أكبر كوكب في المجموعة الشمسية؟", options: ["الأرض","المشتري","المريخ","الزهرة"], answer: "المشتري" },
+    { q: "من مؤلف 'مئة عام من العزلة'؟", options: ["غابرييل غارسيا ماركيز","نجيب محفوظ","فرانز كافكا","تولستوي"], answer: "غابرييل غارسيا ماركيز" },
+    { q: "كم عدد أيام السنة الكبيسة؟", options: ["365","366","364","360"], answer: "366" },
+    { q: "ما هي لغة البنية الأساسية للويب؟", options: ["HTML","Python","C++","Java"], answer: "HTML" },
+    { q: "أين تقع مدينة جدة؟", options: ["السعودية","مصر","لبنان","السودان"], answer: "السعودية" },
+    { q: "ما هو أسرع حيوان بري؟", options: ["الفهد","الأسد","الجاموس","الزرافة"], answer: "الفهد" },
+    { q: "رمز الماء الكيميائي؟", options: ["H2O","CO2","O2","N2"], answer: "H2O" },
+    { q: "ما اسم أقرب نجم للأرض؟", options: ["الشمس","سيريوس","بولاريس","بيتلجوس"], answer: "الشمس" },
+    { q: "ما هي وحدة قياس التيار الكهربائي؟", options: ["أمبير","فولت","واط","أوم"], answer: "أمبير" },
+    { q: "من هو مخترع المصباح الكهربائي؟", options: ["توماس إديسون","نيوتن","أينشتاين","ماركوني"], answer: "توماس إديسون" },
+    { q: "ما هي عملية تحويل السكر إلى طاقة في الخلايا؟", options: ["التمثيل الغذائي","الترشيح","التكاثف","الإحلال"], answer: "التمثيل الغذائي" }
+  ];
+  let quizIndex = 0;
+  const quizQuestion = document.getElementById("quiz-question");
+  const quizOptions = document.getElementById("quiz-options");
+  const quizNextBtn = document.getElementById("quiz-next");
+  const quizResetBtn = document.getElementById("quiz-reset");
+  const quizResult = document.getElementById("quiz-result");
+
+  function loadQuizQuestion() {
+    quizResult.textContent = "";
+    quizNextBtn.disabled = true;
+    const current = quizData[quizIndex];
+    quizQuestion.textContent = (quizIndex+1) + ". " + current.q;
+    quizOptions.innerHTML = "";
+    current.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.className = "quiz-option";
+      btn.onclick = () => {
+        if (opt === current.answer) {
+          btn.classList.add("correct");
+          quizResult.textContent = "إجابة صحيحة! ✅";
+        } else {
+          btn.classList.add("incorrect");
+          quizResult.textContent = "إجابة خاطئة ❌ - الإجابة الصحيحة: " + current.answer;
+        }
+        [...quizOptions.children].forEach(b => b.disabled = true);
+        quizNextBtn.disabled = false;
+      };
+      quizOptions.appendChild(btn);
+    });
+  }
+  quizNextBtn.onclick = () => {
+    quizIndex = (quizIndex + 1) % quizData.length;
+    loadQuizQuestion();
+  };
+  quizResetBtn.onclick = () => {
+    quizIndex = 0;
+    loadQuizQuestion();
+  };
+  loadQuizQuestion();
+
+  /***********************
+   * 2. تخمين الرقم
+   ***********************/
+  let secretNumber = Math.floor(Math.random() * 50) + 1;
+  const guessInput = document.getElementById("guess-input");
+  const guessCheck = document.getElementById("guess-check");
+  const guessMessage = document.getElementById("guess-message");
+  const guessReset = document.getElementById("guess-reset");
+
+  guessCheck.onclick = () => {
+    const val = Number(guessInput.value);
+    if (!val || val < 1 || val > 50) {
+      guessMessage.textContent = "ادخل رقم بين 1 و 50!";
+      guessMessage.style.color = "#ef4444";
+      return;
+    }
+    if (val === secretNumber) {
+      guessMessage.textContent = "مبروك! الرقم صحيح. 🎉";
+      guessMessage.style.color = "#22c55e";
+    } else if (val < secretNumber) {
+      guessMessage.textContent = "رقمك أقل من الرقم المطلوب.";
+      guessMessage.style.color = "#facc15";
+    } else {
+      guessMessage.textContent = "رقمك أكبر من الرقم المطلوب.";
+      guessMessage.style.color = "#facc15";
+    }
+  };
+  guessReset.onclick = () => {
+    secretNumber = Math.floor(Math.random() * 50) + 1;
+    guessMessage.textContent = "";
+    guessInput.value = "";
+  };
+
+  /***********************
+   * 3. ذاكرة بطاقات
+   ***********************/
+  const memoryGame = document.getElementById("memory-game");
+  const memoryReset = document.getElementById("memory-reset");
+  const memoryMessage = document.getElementById("memory-message");
+  let memoryCards = [];
+  let flippedCards = [];
+  let matchedPairs = 0;
+  const icons = ["🍎","🍌","🍇","🍉","🍒","🥝","🍓","🍑"];
+
+  function shuffle(arr) {
+    for(let i = arr.length -1; i>0; i--) {
+      const j = Math.floor(Math.random() * (i+1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function initMemoryGame() {
+    memoryGame.innerHTML = "";
+    flippedCards = [];
+    matchedPairs = 0;
+    memoryMessage.textContent = "";
+    memoryCards = shuffle([...icons.slice(0,6), ...icons.slice(0,6)]); // 6 أزواج
+    memoryCards.forEach((icon, idx) => {
+      const card = document.createElement("button");
+      card.className = "memory-card";
+      card.textContent = "?";
+      card.dataset.icon = icon;
+      card.disabled = false;
+      card.onclick = () => {
+        if (flippedCards.length < 2 && !card.classList.contains("matched")) {
+          card.textContent = icon;
+          flippedCards.push(card);
+          if (flippedCards.length === 2) {
+            if (flippedCards[0].dataset.icon === flippedCards[1].dataset.icon) {
+              flippedCards.forEach(c => {
+                c.classList.add("matched");
+                c.disabled = true;
+              });
+              matchedPairs++;
+              memoryMessage.textContent = "وجدت زوجًا صحيحًا! ✅";
+              if (matchedPairs === icons.slice(0,6).length) {
+                memoryMessage.textContent = "مبروك! أنهيت اللعبة. 🎉";
+              }
+              flippedCards = [];
+            } else {
+              memoryMessage.textContent = "حاول مجددًا.";
+              setTimeout(() => {
+                flippedCards.forEach(c => c.textContent = "?");
+                flippedCards = [];
+                memoryMessage.textContent = "";
+              }, 900);
+            }
+          }
+        }
+      };
+      memoryGame.appendChild(card);
+    });
+  }
+  memoryReset.onclick = initMemoryGame;
+  initMemoryGame();
+
+  /***********************
+   * 4. سرعة الضغط
+   ***********************/
+  const speedButton = document.getElementById("speed-button");
+  const speedScore = document.getElementById("speed-score");
+  const speedReset = document.getElementById("speed-reset");
+  let speedPoints = 0;
+  speedButton.onclick = () => {
+    speedPoints++;
+    speedScore.textContent = "النقاط: " + speedPoints;
+  };
+  speedReset.onclick = () => {
+    speedPoints = 0;
+    speedScore.textContent = "النقاط: 0";
+  };
+
+  /***********************
+   * 5. مافيا
+   ***********************/
+  const mafiaRoles = ["مافيا","مواطن","طبيب","شرطي","مواطن","مواطن","مخبر"];
+  let mafiaUsedIndices = [];
+  const mafiaCard = document.getElementById("mafia-card");
+  const mafiaDealBtn = document.getElementById("mafia-deal");
+  const mafiaResetBtn = document.getElementById("mafia-reset");
+  const mafiaInfo = document.getElementById("mafia-info");
+
+  mafiaDealBtn.onclick = () => {
+    if (mafiaUsedIndices.length === mafiaRoles.length) {
+      mafiaInfo.textContent = "تم توزيع جميع الأدوار. اضغط إعادة تعيين للبدء مجددًا.";
+      mafiaCard.textContent = "تم!";
+      mafiaDealBtn.disabled = true;
+      return;
+    }
+    let index;
+    do {
+      index = Math.floor(Math.random() * mafiaRoles.length);
+    } while (mafiaUsedIndices.includes(index));
+    mafiaUsedIndices.push(index);
+    mafiaCard.textContent = mafiaRoles[index];
+    mafiaInfo.textContent = `هذه هي دور اللاعب رقم ${mafiaUsedIndices.length}`;
+  };
+
+  mafiaResetBtn.onclick = () => {
+    mafiaUsedIndices = [];
+    mafiaCard.textContent = "?";
+    mafiaInfo.textContent = "اضغط زر توزيع الأدوار للاعب التالي";
+    mafiaDealBtn.disabled = false;
+  };
+
+  /***********************
+   * 6. عد تنازلي
+   ***********************/
+  const timerDisplay = document.getElementById("timer-display");
+  const timerStart = document.getElementById("timer-start");
+  const timerReset = document.getElementById("timer-reset");
+  let timerValue = 30;
+  let timerInterval = null;
+
+  timerStart.onclick = () => {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      timerValue--;
+      timerDisplay.textContent = timerValue;
+      if (timerValue <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert("انتهى الوقت!");
+      }
+    }, 1000);
+  };
+  timerReset.onclick = () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerValue = 30;
+    timerDisplay.textContent = timerValue;
+  };
+
+  /***********************
+   * 7. حجر ورقة مقص
+   ***********************/
+  const rpsButtons = document.querySelectorAll(".rps-btn");
+  const rpsResult = document.getElementById("rps-result");
+  const rpsChoices = ["حجر","ورقة","مقص"];
+  rpsButtons.forEach(btn => {
+    btn.onclick = () => {
+      const userChoice = btn.dataset.choice;
+      const computerChoice = rpsChoices[Math.floor(Math.random() * 3)];
+      let resultText = `اخترت: ${userChoice}، والكمبيوتر اختر: ${computerChoice} — `;
+      if (userChoice === computerChoice) resultText += "تعادل!";
+      else if (
+        (userChoice === "حجر" && computerChoice === "مقص") ||
+        (userChoice === "ورقة" && computerChoice === "حجر") ||
+        (userChoice === "مقص" && computerChoice === "ورقة")
+      ) resultText += "فزت! 🎉";
+      else resultText += "خسرت! 😅";
+      rpsResult.textContent = resultText;
+    };
+  });
+
+  /***********************
+   * 8. متاهة
+   ***********************/
+  const mazeCanvas = document.getElementById("maze-canvas");
+  const mazeCtx = mazeCanvas.getContext("2d");
+  const mazeMessage = document.getElementById("maze-message");
+  const mazeSize = 8;
+  const cellSize = mazeCanvas.width / mazeSize;
+
+  const mazeMap = [
+    [0,1,0,0,0,1,0,0],
+    [0,1,0,1,0,1,0,1],
+    [0,0,0,1,0,0,0,1],
+    [0,1,1,1,1,1,0,1],
+    [0,0,0,0,0,0,0,0],
+    [1,1,0,1,1,1,1,0],
+    [0,0,0,0,0,0,0,0],
+    [0,1,1,1,1,1,1,2],
+  ];
+  let playerPos = { x: 0, y: 0 };
+  function drawMaze() {
+    mazeCtx.clearRect(0, 0, mazeCanvas.width, mazeCanvas.height);
+    for (let y = 0; y < mazeSize; y++) {
+      for (let x = 0; x < mazeSize; x++) {
+        if (mazeMap[y][x] === 1) {
+          mazeCtx.fillStyle = "#ef4444";
+          mazeCtx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+        } else if (mazeMap[y][x] === 2) {
+          mazeCtx.fillStyle = "#22c55e";
+          mazeCtx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+        } else {
+          mazeCtx.fillStyle = "#071827";
+          mazeCtx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+    mazeCtx.fillStyle = "#3b82f6";
+    mazeCtx.fillRect(playerPos.x * cellSize + 6, playerPos.y * cellSize + 6, cellSize - 12, cellSize - 12);
+  }
+  function canMove(x, y) {
+    return x >= 0 && y >= 0 && x < mazeSize && y < mazeSize && mazeMap[y][x] !== 1;
+  }
+  mazeCanvas.addEventListener("keydown", e => {
+    if (!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    let newX = playerPos.x, newY = playerPos.y;
+    if (e.key === "ArrowUp") newY--;
+    if (e.key === "ArrowDown") newY++;
+    if (e.key === "ArrowLeft") newX--;
+    if (e.key === "ArrowRight") newX++;
+    if (canMove(newX, newY)) {
+      playerPos = { x: newX, y: newY };
+      drawMaze();
+      if (mazeMap[newY][newX] === 2) {
+        mazeMessage.textContent = "تهانينا! وصلت للنهاية. 🎉";
+      } else {
+        mazeMessage.textContent = "";
+      }
+    }
+  });
+  playerPos = { x: 0, y: 0 };
+  drawMaze();
+
+  /***********************
+   * 9. حروف متسلسلة
+   ***********************/
+  const wordchainLast = document.getElementById("wordchain-last");
+  const wordchainInput = document.getElementById("wordchain-input");
+  const wordchainSubmit = document.getElementById("wordchain-submit");
+  const wordchainResult = document.getElementById("wordchain-result");
+  let lastWord = "مرحبا";
+
+  wordchainSubmit.onclick = () => {
+    const input = wordchainInput.value.trim();
+    if (!input) {
+      wordchainResult.textContent = "أدخل كلمة!";
+      return;
+    }
+    if (input[0] !== lastWord[lastWord.length -1]) {
+      wordchainResult.textContent = `الكلمة يجب أن تبدأ بـ "${lastWord[lastWord.length -1]}"`;
+      return;
+    }
+    lastWord = input;
+    wordchainLast.textContent = "الكلمة الأخيرة: \"" + lastWord + "\"";
+    wordchainResult.textContent = "ممتاز! ✅";
+    wordchainInput.value = "";
+  };
+
+  /***********************
+   * 10. صراع ألوان
+   ***********************/
+  const colorRedBtn = document.getElementById("color-red");
+  const colorBlueBtn = document.getElementById("color-blue");
+  const colorResult = document.getElementById("color-result");
+  let redCount = 0, blueCount = 0;
+  colorRedBtn.onclick = () => { redCount++; updateColorResult(); };
+  colorBlueBtn.onclick = () => { blueCount++; updateColorResult(); };
+  function updateColorResult() {
+    if (redCount > blueCount) colorResult.textContent = `الأحمر متقدم (${redCount} - ${blueCount})`;
+    else if (blueCount > redCount) colorResult.textContent = `الأزرق متقدم (${blueCount} - ${redCount})`;
+    else colorResult.textContent = `التعادل (${redCount} - ${blueCount})`;
+  }
+  document.getElementById("color-reset").onclick = () => { redCount = 0; blueCount = 0; colorResult.textContent = ""; };
+
+  /***********************
+   * 11. مطابقة أشكال
+   ***********************/
+  const shapePrompt = document.getElementById("shape-prompt");
+  const shapeOptions = document.getElementById("shape-options");
+  const shapeResult = document.getElementById("shape-result");
+  const shapes = ["⬜","⬛","🔺","🔶","🔵","🟢","🟡","⭐"];
+  let currentShape = "";
+  function startShapeGame() {
+    shapeResult.textContent = "";
+    currentShape = shapes[Math.floor(Math.random() * shapes.length)];
+    shapePrompt.textContent = currentShape;
+    shapeOptions.innerHTML = "";
+    let options = shuffle([...shapes]).slice(0,4);
+    if (!options.includes(currentShape)) {
+      options[0] = currentShape;
+      shuffle(options);
+    }
+    options.forEach(shape => {
+      const btn = document.createElement("button");
+      btn.textContent = shape;
+      btn.className = "quiz-option";
+      btn.onclick = () => {
+        if (shape === currentShape) shapeResult.textContent = "إجابة صحيحة! ✅";
+        else shapeResult.textContent = "إجابة خاطئة ❌";
+        setTimeout(startShapeGame, 900);
+      };
+      shapeOptions.appendChild(btn);
+    });
+  }
+  startShapeGame();
+
+  /***********************
+   * 12. Clicker
+   ***********************/
+  const clickerBtn = document.getElementById("clicker-btn");
+  const clickerScore = document.getElementById("clicker-score");
+  let clickerPoints = 0;
+  clickerBtn.onclick = () => {
+    clickerPoints++;
+    clickerScore.textContent = "نقاط داخل اللعبة: " + clickerPoints;
+  };
+
+  /***********************
+   * 13. صح/خطأ (True/False)
+   ***********************/
+  const tfList = [
+    { q: "الشمس هي مركز المجموعة الشمسية.", a: true },
+    { q: "القمر أكبر حجماً من الأرض.", a: false },
+    { q: "الماء يتكون من ذرتي هيدروجين وذرة أكسجين.", a: true },
+    { q: "اللغة العربية مكتوبة من اليسار إلى اليمين.", a: false }
+  ];
+  const tfQuestion = document.getElementById("tf-question");
+  const tfTrue = document.getElementById("tf-true");
+  const tfFalse = document.getElementById("tf-false");
+  const tfResult = document.getElementById("tf-result");
+  let tfIndex = 0;
+  function loadTF() {
+    tfResult.textContent = "";
+    const cur = tfList[tfIndex];
+    tfQuestion.textContent = cur.q;
+  }
+  tfTrue.onclick = () => { checkTF(true); };
+  tfFalse.onclick = () => { checkTF(false); };
+  function checkTF(choice){
+    const cur = tfList[tfIndex];
+    if (choice === cur.a) tfResult.textContent = "اجابة صحيحة! ✅";
+    else tfResult.textContent = "اجابة خاطئة ❌";
+    tfIndex = (tfIndex+1) % tfList.length;
+    setTimeout(loadTF, 900);
+  }
+  loadTF();
+
+  /***********************
+   * 14. XO (Tic Tac Toe)
+   ***********************/
+  const tttBoard = document.getElementById("ttt-board");
+  const tttResult = document.getElementById("ttt-result");
+  const tttReset = document.getElementById("ttt-reset");
+  let tttState = Array(9).fill(null);
+  let tttTurn = 'X';
+  function renderTTT(){
+    tttBoard.innerHTML = "";
+    for(let i=0;i<9;i++){
+      const b = document.createElement("button");
+      b.style.width = "80px"; b.style.height = "80px"; b.style.fontSize = "2rem";
+      b.textContent = tttState[i] || "";
+      b.onclick = () => {
+        if (tttState[i]) return;
+        tttState[i] = tttTurn;
+        if (checkTTTWin(tttTurn)) {
+          tttResult.textContent = `${tttTurn} فاز! 🎉`;
+        } else if (tttState.every(Boolean)) {
+          tttResult.textContent = "تعادل!";
+        } else {
+          tttTurn = tttTurn === 'X' ? 'O' : 'X';
+          tttResult.textContent = `دور: ${tttTurn}`;
+        }
+        renderTTT();
+      };
+      tttBoard.appendChild(b);
+    }
+  }
+  function checkTTTWin(player){
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    return wins.some(w => w.every(i => tttState[i] === player));
+  }
+  tttReset.onclick = () => {
+    tttState = Array(9).fill(null);
+    tttTurn = 'X';
+    tttResult.textContent = "";
+    renderTTT();
+  };
+  renderTTT();
+
+  /***********************
+   * 15. سرعة الكتابة
+   ***********************/
+  const typingSentences = [
+    "السماء زرقاء وجميلة",
+    "القراءة تفتح آفاق العقل",
+    "تعلم كل يوم شيء جديد",
+    "البرمجة ممتعة ونافعة"
+  ];
+  const typingSentence = document.getElementById("typing-sentence");
+  const typingInput = document.getElementById("typing-input");
+  const typingCheck = document.getElementById("typing-check");
+  const typingNew = document.getElementById("typing-new");
+  const typingResult = document.getElementById("typing-result");
+  let currentTyping = "";
+  function newTyping() {
+    currentTyping = typingSentences[Math.floor(Math.random()*typingSentences.length)];
+    typingSentence.textContent = currentTyping;
+    typingInput.value = "";
+    typingResult.textContent = "";
+  }
+  typingCheck.onclick = () => {
+    const val = typingInput.value.trim();
+    if (!val) return typingResult.textContent = "أدخل نصًا!";
+    if (val === currentTyping) typingResult.textContent = "ممتاز! مطابق ✅";
+    else typingResult.textContent = "يوجد فرق — حاول مرة أخرى.";
+  };
+  typingNew.onclick = newTyping;
+  newTyping();
+
+  /***********************
+   * 16. اختبار رد الفعل
+   ***********************/
+  const reactionStart = document.getElementById("reaction-start");
+  const reactionBtn = document.getElementById("reaction-btn");
+  const reactionTime = document.getElementById("reaction-time");
+  let reactionTimer = null, reactionStartTime = 0;
+  reactionStart.onclick = () => {
+    reactionBtn.disabled = true;
+    reactionBtn.textContent = "انتظر...";
+    reactionTime.textContent = "";
+    const delay = 800 + Math.random()*1600;
+    reactionTimer = setTimeout(() => {
+      reactionBtn.disabled = false;
+      reactionBtn.textContent = "اضغط الآن!";
+      reactionStartTime = performance.now();
+    }, delay);
+  };
+  reactionBtn.onclick = () => {
+    if (!reactionStartTime) return;
+    const t = performance.now() - reactionStartTime;
+    reactionTime.textContent = `زمن رد الفعل: ${Math.round(t)} مللي ثانية`;
+    reactionStartTime = 0;
+    reactionBtn.disabled = true;
+    reactionBtn.textContent = "انتظر...";
+    clearTimeout(reactionTimer);
+  };
+
+  /***********************
+   * 17. Simon Says
+   ***********************/
+  const simonButtons = Array.from(document.querySelectorAll('#game-simon .quiz-option'));
+  const simonStart = document.getElementById('simon-start');
+  const simonReset = document.getElementById('simon-reset');
+  const simonResult = document.getElementById('simon-result');
+  let simonSequence = [], simonPlayerIndex = 0, simonPlaying = false;
+  const colorMap = { red: simonButtons[0], green: simonButtons[1], blue: simonButtons[2], yellow: simonButtons[3] };
+  function simonFlash(btn) {
+    const originalBg = btn.style.background;
+    btn.style.filter = 'brightness(1.6)';
+    setTimeout(()=> btn.style.filter = '', 400);
+  }
+  function simonPlayRound() {
+    simonPlayerIndex = 0;
+    const next = Object.keys(colorMap)[Math.floor(Math.random()*4)];
+    simonSequence.push(next);
+    simonPlaying = true;
+    simonResult.textContent = "شاهد التسلسل...";
+    let i=0;
+    const int = setInterval(()=>{
+      const key = simonSequence[i];
+      simonFlash(colorMap[key]);
+      i++;
+      if (i>=simonSequence.length) {
+        clearInterval(int);
+        simonResult.textContent = `دورك: طول التسلسل ${simonSequence.length}`;
+        simonPlaying = false;
+      }
+    }, 700);
+  }
+  simonStart.onclick = () => {
+    simonSequence = [];
+    simonPlayRound();
+  };
+  simonReset.onclick = () => {
+    simonSequence = [];
+    simonPlayerIndex = 0;
+    simonResult.textContent = "";
+  };
+  simonButtons.forEach(btn => {
+    btn.onclick = () => {
+      if (simonPlaying || simonSequence.length===0) return;
+      const color = btn.dataset.color;
+      simonFlash(btn);
+      if (color === simonSequence[simonPlayerIndex]) {
+        simonPlayerIndex++;
+        if (simonPlayerIndex === simonSequence.length) {
+          simonResult.textContent = "صح! تم إضافة عنصر جديد.";
+          setTimeout(simonPlayRound, 700);
+        }
+      } else {
+        simonResult.textContent = "خطاء! انتهت اللعبة.";
+        simonSequence = [];
+      }
+    };
+  });
+
+  /***********************
+   * نقاط: عند فتح اللعبة لأول مرة تم تطبيق سابقاً
+   * -> لو تبي نقاط بعد الإنجاز بدل الفتح قولي وأعدل
+   ***********************/
+
+  // تحسينات صغيرة
+  // اعطاء تلميح للمستخدم: عند بداية الاستخدام إذا ما فتح شيء من قبل نعرض رسالة صغيرة (اختياري)
+  // (محذوف للحفاظ على بساطة الواجهة)
+
+</script>
+
+</body>
+</html>
